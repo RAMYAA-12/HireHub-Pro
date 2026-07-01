@@ -18,6 +18,21 @@ app.get("/", (req, res) => {
 
 });
 
+const jobRoutes =
+require("./routes/jobRoutes");
+
+const applicationRoutes =
+require("./routes/applicationRoutes");
+
+app.use("/uploads",
+express.static("uploads"));
+
+app.use("/api/jobs",
+jobRoutes);
+
+app.use("/api/applications",
+applicationRoutes);
+
 app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
